@@ -1,13 +1,7 @@
+
 "use server";
 
-import { z } from "zod";
-
-const schema = z.object({
-  fullName: z.string().trim().min(2, "Enter your name"),
-  email: z.string().trim().email("Enter a valid email"),
-  role: z.string().min(1, "Select your role"),
-  goal: z.string().min(1, "Select your goal"),
-});
+import { onboardingSchema } from "./schema";
 
 export type FormState = {
   success: boolean;
@@ -19,7 +13,7 @@ export async function submitOnboarding(
   prevState: FormState,
   formData: FormData
 ): Promise<FormState> {
-  const result = schema.safeParse({
+  const result = onboardingSchema.safeParse({
     fullName: formData.get("fullName"),
     email: formData.get("email"),
     role: formData.get("role"),

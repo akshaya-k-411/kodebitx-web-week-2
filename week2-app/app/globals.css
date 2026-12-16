@@ -2,8 +2,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f3ff;
-  --foreground: #17152b;
+  --background: #100b2b;
+  --foreground: #ffffff;
 }
 
 * {
@@ -17,7 +17,24 @@ body {
 }
 
 body {
-  background: linear-gradient(135deg, #f5f3ff, #e0e7ff);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(124, 58, 237, 0.45), transparent 40%),
+    radial-gradient(ellipse at 85% 25%, rgba(59, 130, 246, 0.35), transparent 40%),
+    radial-gradient(ellipse at 50% 90%, rgba(192, 38, 211, 0.25), transparent 45%),
+    linear-gradient(135deg, #100b2b, #171044, #0b1738);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Smooth selection */
+::selection {
+  background: #a78bfa;
+  color: white;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
